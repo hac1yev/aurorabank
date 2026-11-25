@@ -37,6 +37,13 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      - name: Deploy to Netlify
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: npx --yes netlify-cli deploy --dir=dist --prod --no-build
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
   backend-build:
     name: Backend Build
     runs-on: ubuntu-latest
