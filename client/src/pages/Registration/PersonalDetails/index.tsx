@@ -65,6 +65,9 @@ const PersonalDetails: React.FC<ComponentStepProps> = ({
     activeError,
   );
 
+  console.log("ACTIVE ERROR: ", activeError);
+  
+
   const errorMessage = !activeError
     ? undefined
     : isRateLimited
