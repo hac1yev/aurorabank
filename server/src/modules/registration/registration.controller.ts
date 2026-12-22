@@ -3,6 +3,7 @@ import {
   Controller,
   Headers,
   HttpCode,
+  Ip,
   Patch,
   Post,
   UploadedFile,
@@ -62,9 +63,8 @@ export class RegistrationController {
       'Too many registration sessions were started from this IP address.',
   })
   @HttpCode(200)
-  handleStepOne() {
-    return 10;
-    // return this.registrationService.handlePersonalDetailsStep(body, clientIp);
+  handleStepOne(@Body() body: PersonalDetailsDto, @Ip() clientIp: string) {
+    return this.registrationService.handlePersonalDetailsStep(body, clientIp);
   }
 
   @Patch('/personal-details')
