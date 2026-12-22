@@ -21,7 +21,7 @@ export const LoginPage = () => {
     mode: "onChange",
   });
 
-  const { handleSubmit, formState } = method;
+  const { handleSubmit } = method;
 
   const onSubmit = (data: LoginFormData) => {
     console.log(data);
