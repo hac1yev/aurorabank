@@ -1,5 +1,5 @@
 import z from "zod/v3";
-import { PHONE_E164_REGEX } from "../../../consts";
+import { EMAIL_REGEX, PHONE_E164_REGEX } from "../../../consts";
 
 export const createContactDetailSchema = () => {
   const defaultMessage = "This field is required";
@@ -12,7 +12,7 @@ export const createContactDetailSchema = () => {
     .string()
     .min(1, defaultMessage)
     .email("Email address is not correct")
-    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Email address is not correct");
+    .regex(EMAIL_REGEX, "Email address is not correct");
 
   return z.object({
     phone: phoneSchema,

@@ -12,6 +12,7 @@ export const NAME_REGEX =
 export const PHONE_E164_REGEX = /^\+[1-9]\d{1,14}$/;
 export const PASSWORD_REGEX =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>_\-+=/\\[\]`~;'])\S{8,}$/;
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Registration Steps
 export const steps = [

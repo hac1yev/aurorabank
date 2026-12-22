@@ -51,6 +51,8 @@ const PersonalDetails: React.FC<ComponentStepProps> = ({
   const [review] = useState(() => readReview());
   const isReturningFromMismatch = review !== null;
 
+  console.log(isReturningFromMismatch);
+
   const activeError = isReturningFromMismatch ? updateError : submitError;
   const isSubmitting = isReturningFromMismatch ? isUpdatePending : isPending;
   const apiError = getApiError(activeError);
