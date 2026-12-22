@@ -11,8 +11,6 @@ const toRequestPayload = (personalDetails: IPersonalDetails) => ({
 
 export const personalDetailsService = {
     sendPersonalDetails: async (personalDetails: IPersonalDetails) => {
-        console.log("PersonalDEtails: ", personalDetails);
-        
         return httpClient.post(`/registration/${PERSONAL_DETAILS_BASE_URL}`, toRequestPayload(personalDetails));
     },
     updatePersonalDetails: async (registrationToken: string | null, personalDetails: IPersonalDetails) => {

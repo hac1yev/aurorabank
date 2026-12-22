@@ -51,8 +51,6 @@ const PersonalDetails: React.FC<ComponentStepProps> = ({
   const [review] = useState(() => readReview());
   const isReturningFromMismatch = review !== null;
 
-  console.log(isReturningFromMismatch);
-
   const activeError = isReturningFromMismatch ? updateError : submitError;
   const isSubmitting = isReturningFromMismatch ? isUpdatePending : isPending;
   const apiError = getApiError(activeError);
@@ -65,10 +63,6 @@ const PersonalDetails: React.FC<ComponentStepProps> = ({
     activeError,
   );
 
-  console.log("ACTIVE ERROR: ", activeError);
-  console.log("ACTIVE ERROR: ", !activeError);
-  
-
   const errorMessage = !activeError
     ? undefined
     : isRateLimited
@@ -78,6 +72,9 @@ const PersonalDetails: React.FC<ComponentStepProps> = ({
         : apiError.status === 400 && apiError.message
           ? apiError.message
           : "Something went wrong. Please try again.";
+
+  console.log(isSessionExpired, errorMessage);
+  
 
   const personalDetailsSchema = createPersonalDetailsSchema();
   type PersonalDetailsFormValues = z.infer<typeof personalDetailsSchema>;
