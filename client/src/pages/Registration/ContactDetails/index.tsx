@@ -9,13 +9,15 @@ import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import type { ComponentStepProps } from "../types";
 import { useContactDetails } from "../../../mutations/contactDetails";
+import { getApiError } from "../../../utils/apiError";
+import { Alert } from "@mui/material";
 
 const ContactDetails: React.FC<ComponentStepProps> = ({
   setIsOtpFlow,
   activeStep,
 }) => {
-  const { mutate } = useContactDetails();
-  
+  const { mutate, error } = useContactDetails();
+
   const contactDetailSchema = createContactDetailSchema();
   type ContactDetailFormValues = z.infer<typeof contactDetailSchema>;
 
@@ -50,10 +52,22 @@ const ContactDetails: React.FC<ComponentStepProps> = ({
     });
   };
 
+  const apiError = getApiError(error);
+  const errorMessage = apiError.status === 400 ? apiError.message : undefined;
+
   return (
     <FormProvider {...method}>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Grid container spacing={3}>
+          {errorMessage && (
+            <FormGrid size={{ xs: 12 }}>
+              <Alert
+                severity="error">
+                {errorMessage}
+              </Alert>
+            </FormGrid>
+          )}
+
           <FormGrid size={{ xs: 12, md: 6 }}>
             <RHFTextfield
               name="phone"

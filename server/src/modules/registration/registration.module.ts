@@ -12,6 +12,7 @@ import { OcrService } from './ocr.service';
 import { CloudinaryModule } from '../cloudinary/cloudinary.module';
 import { AiModule } from '../ai/ai.module';
 import { FaceRecognationService } from './face-recognation.service';
+import { IsEmailUniqueConstraint } from 'src/shared/validators/isEmailUnique.validator';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { FaceRecognationService } from './face-recognation.service';
     OtpService,
     OcrService,
     FaceRecognationService,
+    IsEmailUniqueConstraint,
   ],
   controllers: [RegistrationController],
 })

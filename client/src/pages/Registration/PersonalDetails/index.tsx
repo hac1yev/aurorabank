@@ -72,8 +72,6 @@ const PersonalDetails: React.FC<ComponentStepProps> = ({
         : apiError.status === 400 && apiError.message
           ? apiError.message
           : "Something went wrong. Please try again.";
-
-  console.log(isSessionExpired, errorMessage);
   
 
   const personalDetailsSchema = createPersonalDetailsSchema();

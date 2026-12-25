@@ -23,7 +23,7 @@ export class User {
   @Column()
   consent!: boolean;
 
-  @Column()
+  @Column({ unique: true })
   email!: string;
 
   @Column()

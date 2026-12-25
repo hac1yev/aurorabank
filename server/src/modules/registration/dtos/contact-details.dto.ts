@@ -3,6 +3,7 @@ import { Transform } from 'class-transformer';
 import { IsNotEmpty, IsString, Length, Matches } from 'class-validator';
 import { EMAIL_REGEX } from 'src/shared/constants/regex.constants';
 import { trimAndCollapseSpaces } from 'src/shared/transformers/string.transformer';
+import { IsEmailUnique } from 'src/shared/validators/isEmailUnique.validator';
 
 export class ContactDetailsDto {
   @Transform(({ value }) => trimAndCollapseSpaces(value))
@@ -48,6 +49,7 @@ export class ContactDetailsDto {
     },
   })
   @IsNotEmpty()
+  @IsEmailUnique()
   @ApiProperty({
     example: 'ilkinhaciyev955@gmail.com',
     description:
